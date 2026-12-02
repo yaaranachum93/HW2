@@ -94,14 +94,14 @@ public class BigramModel {
                     if (index == MAX_VOCABULARY_SIZE)
                         break;
                     nWord = normalizeWord(lineS[i]);
-                    if (findIndex(vocab, nWord) == -1){
+                    if ((findIndex(vocab, nWord) == -1) && (nWord != null)){
                         vocab[index] = nWord;
                         index ++;
                     }
                 }
                 line = br.readLine();  
             }
-            String[] finalV = Arrays.copyOf(vocab, index-1);
+            String[] finalV = Arrays.copyOf(vocab, index);
             return finalV;
         }
     }
@@ -227,7 +227,7 @@ public class BigramModel {
      */
     public boolean isLegalSentence(String sentence) { // Question 5
         String[] lst = sentence.split(" ");
-        if (lst.length == 0)
+        if (sentence.isEmpty())
             return true;
         else if ((lst.length == 1) && (findIndex(mVocabulary, lst[0]) == -1))
             return false;
