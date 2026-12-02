@@ -29,10 +29,10 @@ public class BigramModelTester {
         BigramModel sG = new BigramModel();
         String[] voc = sG.buildVocabularyIndex(ALL_YOU_NEED_FILENAME);
         if (voc.length != 5) {
-            System.out.println("Error 1.1");
+            System.out.println("Error 1.1, " + voc.length);
         }
         if (!Arrays.equals(voc, new String[]{"love", "all", "you", "need", "is"})) {
-            System.out.println("Error 1.2");
+            System.out.println("Error 1.2, " + Arrays.toString(voc));
         }
 
         int[][] counts = sG.buildCountsArray(ALL_YOU_NEED_FILENAME, voc);
@@ -48,7 +48,7 @@ public class BigramModelTester {
         sG.loadModel(ALL_YOU_NEED_MODEL_DIR);
 
         if (!Arrays.equals(sG.mVocabulary, new String[]{"love", "all", "you", "need", "is"})) {
-            System.out.println("Error 4.1");
+            System.out.println("Error 4.1, " + Arrays.toString(sG.mVocabulary));
         }
         if (sG.mBigramCounts[0][0] != 3) { // count of "love love"
             System.out.println("Error 4.2");
@@ -83,7 +83,7 @@ public class BigramModelTester {
 
         // Whole books: this may take a while.
         // For example, in Emma the closest word to "good" should be "great".
-        for (String book : BOOKS) {
+        /*for (String book : BOOKS) {
             sG.initModel(book);
             System.out.println(book + ": " + sG.mVocabulary.length + " words in the vocabulary");
             for (String word : WORDS_TO_TRY) {
@@ -91,7 +91,7 @@ public class BigramModelTester {
                     System.out.println("    closest word to '" + word + "': " + sG.getClosestWord(word));
                 }
             }
-        }
+        }*/
 
         System.out.println("done!");
     }
